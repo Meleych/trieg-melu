@@ -1,0 +1,22 @@
+type: LightBlock
+name: Beacon
+health: 760
+size: 4
+category: effect
+requirements: [
+trieg-aluminum/100
+lead/40
+silicon/50
+metaglass/75
+ ]
+squareSprite: false
+brightness: 0.9
+radius: 712
+researchCostMultiplier: 0.12
+consumes: {
+  power: 1.67
+  liquid: water/0.37
+}
+research: {
+  parent: pocket-sun
+}

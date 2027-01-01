@@ -14,7 +14,7 @@
   "consumes": {
     "power": 0.06,
   },
-  "ambientSound": "drill",
+  "ambientSound": "loopExtract",
   "ambientSoundVolume": 0.06
 research: {
    parent: aluminium-drill
@@ -26,5 +26,5 @@ research: {
       }
    ]
 }
-requiresUnlock: true
+
 shownPlanets: [trieg, notva]

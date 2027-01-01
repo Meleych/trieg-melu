@@ -7,10 +7,9 @@ polySides: 3
 polyRadius: 0
 size: 3
 solid: true
-teamPassAble: true
+teamPassable: true
 name: Arc pylon
 category: effect
-drawTeam: true
 description: "
 [red] - Has limit
 "  

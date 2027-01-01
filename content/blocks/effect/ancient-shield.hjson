@@ -20,7 +20,7 @@ description: "
 idk
 "
 requirements:[silicon/0]
-buildVisibilty: sandboxOnly
+buildVisibility: sandboxOnly
 shownPlanets: [B-073]
 buildtime: 220
 

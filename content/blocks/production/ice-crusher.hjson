@@ -11,12 +11,11 @@ category: production
 hasLiquids: true
 outputLiquid: water/0.17
 outputItem: ice-item/6
-baseEfficiency: 0
+
 customShadow: false
 
-displayEfficiency: true
 requirements:[trieg-aluminum/125,lead/75,silicon/50]
-minEfficiency: 0.1
+
 
 hasPower: true
 consumes: {
@@ -32,7 +31,7 @@ research: {
       }
    ]
 }
-requiresUnlock: true
+
 shownPlanets: [trieg, notva]
 drawer: {
   type: DrawMulti

@@ -20,7 +20,7 @@ research: {
   planet: trieg
   root: true
   name: "[ Trieg - Frozen world ]"
-  requiresUnlock: false
+
 }
 
 requirements: [

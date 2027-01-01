@@ -32,7 +32,6 @@ shoot:{
 shots: 12
 shotDelay: 4
 firstShotDelay: 30
-collidesGround: false
 }
 
 coolant:{

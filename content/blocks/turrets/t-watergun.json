@@ -8,7 +8,7 @@
 	fogRadiusMultiplier:0
 	"liquidCapacity": 25
 	"shootEffect": "shootLiquid",
-	"shootSound": "splash",
+	"shootSound": "none",
 	"smokeEffect": "none",
 	"shootCone": 50,
 	"hasLiquids": true,
@@ -83,5 +83,4 @@ moveRot: -26
 progress: warmup
 }
 ]
-"shownPlanets": [trieg, notva]
 }

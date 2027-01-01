@@ -7,7 +7,7 @@ description: "
 idk
 "
 
-buildVisibilty: sandboxOnly
+buildVisibility: sandboxOnly
 itemCapacity: 999999
 envEnabled: -1
 health: 1

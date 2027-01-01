@@ -43,5 +43,5 @@ drawer: {
 		}
 ]
 }
-requiresUnlock: true
+
 shownPlanets: [trieg, notva] 

@@ -23,10 +23,9 @@ targetGround: true
 shootSound: shootAfflict
 
 shoot:{
-shots: 36
+shots: 26
 shotDelay: 0
 firstShotDelay: 25
-collidesAir: false
 }
 coolant:{
 type: ConsumeCoolant
@@ -127,7 +126,7 @@ knockback:1.75
 
 collidesAir:false
 
-reloadMultipier: 0.75
+reloadMultiplier: 0.75
 range:73
 }
 }

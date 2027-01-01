@@ -5,11 +5,11 @@ craftTime: 250
 size: 3
 separateItemCapacity : true
 consumes: {
-  power: 0.96667
+  power: 0.6667
   items: {
     items: [
       graphite/5
-      scrap/10
+      sand/10
     ]
   }
 }
@@ -40,24 +40,7 @@ drawer: {
       suffix: -bottom
     }
     {
-      type: DrawRegion
-      suffix: -rotator
-      spinSprite: true
-      rotateSpeed: 3.8
-      x: -7.5
-      y: 4.5
-    }    
-    {
-      type: DrawRegion
-      suffix: -rotator
-      spinSprite: true
-      rotateSpeed: -3.8
-      x: -7.5
-      y: -4.5
-    }    
-    {
       type: DrawCrucibleFlame
-      x: 4
     }
     {
       type: DrawRegion
@@ -101,4 +84,3 @@ layer: 108
 ]
 }
 }
-requiresUnlock: true

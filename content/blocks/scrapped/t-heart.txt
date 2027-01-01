@@ -1,0 +1,14 @@
+type: CoreBlock
+category: effect
+size: 3
+health: 4000
+itemCapacity: 1
+
+
+squareSprite: false
+
+unitType: bio-001
+
+unitCapModifier: 26
+
+squareSprite: false

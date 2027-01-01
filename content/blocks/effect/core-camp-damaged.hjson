@@ -18,7 +18,7 @@ incinerateNonBuildable: false
 customShadow: false
 squareSprite: false
 alwaysUnlocked: true
-buildVisibilty: sandboxOnly
+buildVisibility: sandboxOnly
 
 requirements: [
 trieg-aluminum/658

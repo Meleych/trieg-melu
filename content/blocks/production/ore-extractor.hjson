@@ -1,20 +1,15 @@
-type: BurstDrill
+type: Drill
 size: 3
 category: production
 name: "Ore extractor"
-drillTime: 240
-drillHardnessMultiplier: 125
+drillTime: 140
 hasPower: true
 tier: 3
-shake: 0.5
 itemCapacity: 20
 
 research: {
   parent: aluminium-drill
 }
-researchCost: [
-  lead/1
-] 
 
 consumes: {
 power: 0.625
@@ -39,15 +34,6 @@ drillEffect: [
     colorTo: 6b6a66
     lifetime: 40
   }
-  {
-  type: MineImpact
-  } 
-  {
-  type: MineImpactSteam
-  } 
-  {
-  type: DrillSteam
-  } 
 ]
 
 
@@ -59,19 +45,6 @@ silicon/30
 
 
 squareSprite: false
-
-drawer: {
-  type: DrawMulti
-  drawers: [
-    {
-      type: DrawRegion
-      suffix: -arrow
-    }
-    {
-      type: DrawDefault
-    } 
-  ]
-}
 shownPlanets: [trieg, notva]
 
 

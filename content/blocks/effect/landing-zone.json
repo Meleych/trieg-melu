@@ -21,7 +21,6 @@
 	"category": "effect",
 	"research": "launch-zone",
 "itemCapacity": 650,
-"acceptMultipleItems": false,
 "liquidCapacity": 7000,
 "consumeLiquidAmount": 2500,
 }

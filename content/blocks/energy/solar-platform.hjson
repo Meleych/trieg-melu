@@ -1,31 +1,17 @@
 type: SolarGenerator
-powerProduction : 0.2
+powerProduction : 0.321312
 name: "Solar platform"
 category: power
 research:{
   parent: energy-node
   requirements:[
-  lead/9500
-  silicon/8000
+  lead/1000
+  silicon/800
 ]
 }
 size: 2
 requirements: [
-  lead/95
-  silicon/80
+  lead/40
+  silicon/32
 ]
-
-drawer:{
-type: DrawMulti
-drawers:[
-{
-type: DrawGlowRegion
-suffix: "-glow"
-color: 6f6f6f
-}
-{
-type: DrawDefault
-}
-]
-}
 shownPlanets: [trieg, notva] 

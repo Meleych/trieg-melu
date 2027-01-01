@@ -14,13 +14,13 @@ consumes: {
   }
 }
 itemCapacity: 40
-outputItem: silicon/10
+outputItem: silicon/12
 category:crafting
 squareSprite: false
 requirements:[
   trieg-aluminum/75
-  lead/40
-  graphite/20
+  lead/50
+  graphite/25
 ]
 shownPlanets: [trieg, notva] 
 research: {
@@ -80,5 +80,5 @@ layer: 108
 ]
 }
 }
-requiresUnlock: true
+
 shownPlanets: [trieg, notva] 

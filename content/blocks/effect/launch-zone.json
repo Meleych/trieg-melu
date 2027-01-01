@@ -27,7 +27,6 @@
 "itemCapacity": 500,
 "launchTime": 3600,
 "hasPower": true,
-"acceptMultipleItems": false,
 "consumes": {
 		"power": 4,
 	},

@@ -31,11 +31,9 @@ type: LaserBulletType
 length: 175
 damage: 60
 impact: true
-knockBack: 1.5
+knockback: 1.5
 hitEffect: casing4
 status: melting
-targetAir: true
-targetGround: true
 shootSound: shootLancer
 }
 requirements:[
@@ -45,7 +43,7 @@ requirements:[
   silicon/45
 ]
 research: {
-   parent: t-shotgun
+   parent: t-leech
    objectives: [
       {
          type: OnSector

@@ -14,7 +14,7 @@ requirements:[
   graphite/20
   lead/10
 ]
-loopSoundVolume: 0.1
+
 research: {
    parent: trieg-distrubition
    objectives: [
@@ -26,7 +26,6 @@ research: {
 }
 researchCostMultiplier: 0.3
 hasPower: true
-power: 0.9
 "consumes": {
 "power": 0.4
 }

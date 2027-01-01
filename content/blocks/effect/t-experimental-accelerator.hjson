@@ -27,7 +27,6 @@ lead/4500
 silicon/2500
 ]
   "buildCostMultiplier": 0.5,
-  "buildTimeMultiplier": 4,
   "hasPower": true,
   "research": {
     "parent": "t-planet",

@@ -20,12 +20,10 @@ amount: 0.33334
 shootWarmupSpeed: 0.05
 minWarmup: 0.9
 
-research: t-turrets
 rotateSpeed: 0
 recoil: 0
 outlineRadius: 0
 
-researchCostMultiplier: 0.15
 shootSound: shootScathe
 
 shootY: 0
@@ -51,9 +49,13 @@ trieg-aluminum/250
 lead/170
 graphite/140
 silicon/150
+crux-fragment/1
 ]
 buildTime: 300
-
+research: {
+    parent: t-crux
+    requirements: [ crux-fragment/10 ]
+    }
 rotate: false
 shootCone: 180
 inaccuracy: 0
@@ -170,4 +172,3 @@ colorTo: 8f8f8f7f
 ]
 }
 shownPlanets: [trieg, notva]
-buildVisibility: sandboxOnly

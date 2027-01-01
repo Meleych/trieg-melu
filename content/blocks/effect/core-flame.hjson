@@ -26,7 +26,7 @@ research: {
   planet: B-073
   root: true
   name: "[ B-073 - Planet of dust ]"
-  requiresUnlock: false
+
 }
 
 requirements: [

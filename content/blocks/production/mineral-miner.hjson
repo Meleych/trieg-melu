@@ -1,7 +1,7 @@
 type: Drill
 size: 3
 name: Mineral Miner
-description: "Mineral miner
+description: "Mines resources from tiles on what it stands, requires slag to drill
 "
 requirements:[beryllium/60,graphite/30]
 customShadow: false

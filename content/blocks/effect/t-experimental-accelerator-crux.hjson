@@ -1,9 +1,12 @@
+{
   "type": "Accelerator",
   "size": 5,
   "launchBlock": "core-thruster",
   "category": "effect",
   "alwaysUnlocked": true,
-  "launchCandidates": [ "notva" ]
+  "launchCandidates": [
+    "notva"
+  ],
   "powerBufferRequirement": 50000,
   "chargeDuration": 220,
   "buildDuration": 900,
@@ -17,15 +20,22 @@
   "itemCapacity": 4000,
   "lightColor": "f25555",
   "lightRadius": 50,
-consumes: {
-power: 3.5
-}
+  "consumes": {
+    "power": 3.5
+  },
   "scaledHealth": 80,
-  "requirements": [ "lead/2500" ],
+  "requirements": [
+    "lead/2500"
+  ],
   "buildCostMultiplier": 0.5,
-  "buildTimeMultiplier": 8,
   "hasPower": true,
-  "buildVisibilty": sandboxOnly,
+  "buildVisibility": "sandboxOnly",
   "squareSprite": false,
-  "shownPlanets": [ "trieg", "notva" ]
-buildVisibility: sandboxOnly
+  "shownPlanets": [
+    "trieg",
+    "notva"
+  ],
+  "research": {
+    "parent": "objective-core"
+  }
+}

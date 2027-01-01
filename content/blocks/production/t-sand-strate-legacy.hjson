@@ -11,12 +11,11 @@ buildVisibility: sandboxOnly
 
 category: crafting
 outputItem: sand/2
-baseEfficiency: 0
+
 customShadow: false
 
-displayEfficiency: true
 requirements:[lead/25,graphite/15]
-minEfficiency: 0.1
+
 
 drawer:{
 type: DrawMulti

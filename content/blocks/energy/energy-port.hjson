@@ -11,7 +11,7 @@ category: power
   
 shownPlanets: [B-073]
 displayEfficiencyScale: 0.25
-minEfficiency: 0.1
+
 
 powerProduction: 0.5
 researchCostMultiplier: 0.02

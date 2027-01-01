@@ -8,11 +8,11 @@ consumes: {
   powerBuffered: 8000
 }
 requirements: [
-  trieg-aluminum/75
-  lead/50
+  trieg-aluminum/50
+  lead/75
   graphite/25
 ]
 category: power
-research: energy-node
+research: t-small-power-cell
 researchCostMultiplier: 0.5
 shownPlanets: [trieg, notva] 
