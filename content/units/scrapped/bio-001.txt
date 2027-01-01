@@ -1,0 +1,73 @@
+name: A-001
+description: Description of thing.
+type: missile
+
+flying: false
+speed: 0
+rotateSpeed: 0
+hitSize: 12
+
+healColor: ff1744
+deathSound: plantBreak
+deathExplosionEffect: steam
+createScorch: false
+envDisabled: 0
+
+physics: false
+groundLayer: 59.9
+
+health: 840
+drawCell: true
+outlines: true
+outlineColor: 6b1355
+lifetime: 36000
+
+weapons: [
+    {
+        mirror: false
+        rotate: true
+        cooldownTime: 600
+        reload: 600
+        range:9000
+        shootSound: plantBreak
+        faceTarget: false
+
+        bullet: {
+            type: BasicBulletType
+            shootEffect: shootBig
+            smokeEffect: shootBigSmoke2
+            instantDisappear: true
+            damage: 0
+            spawnUnit: bio-egg
+            lifeTime: 90
+        }
+    }
+]
+
+abilities: [
+    {
+        type: SpawnDeathAbility
+        randAmount: 12
+        spread: 30
+        faceOutwards: true
+        unit: bio-002
+    },
+    {
+        type: LiquidExplodeAbility
+        liquid: t-blood
+        amount: 10
+    },
+    {
+        type: RegenAbility
+        amount: 0.04
+    },
+    {
+        type: UnitSpawnAbility
+        unit: bio-002
+        spawnX: 0
+        spawnY: 0
+        spawnTime: 1800
+    }
+]
+
+useUnitCap: false

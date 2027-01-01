@@ -1,0 +1,70 @@
+{
+  "type": "legs",
+  "hitSize": 9,
+  "speed": 0.8,
+  "health": 150,
+  "lockLegBase": true,
+  "armor": 1,
+  "itemCapacity": 10,
+  "rotateSpeed": 4,
+  "groundLayer": 75,
+  "name": "Rust",
+  "stepShake": 0.01,
+  "legStraightness": 0.3,
+  "legCount": 6,
+  "shownPlanets": [
+    "trieg"
+  ],
+  "outlineColor": "2f2f3f",
+  "legLength": 10,
+  "legContinuousMove": true,
+  "legExtension": 0,
+  "legBaseOffset": 1,
+  "legMaxLength": 1.1,
+  "legMinLength": 0.3,
+  "legLengthScl": 0.96,
+  "legForwardScl": 1.2,
+  "legGroupSize": 3,
+  "rippleScale": 0.2,
+  "legMoveSpace": 1,
+  "allowLegStep": true,
+  "legPhysicsLayer": false,
+  "shadowElevation": 0.1,
+  "weapons": [
+    {
+      "name": "rust-weapon",
+      "mirror": false,
+      "x": 0,
+      "y": 2,
+      "recoilPow": 0,
+      "reload": 55,
+      "inaccuracy": 10,
+      "shootSound": "shootArtillerySmall",
+      "ejectEffect": "casing1",
+      "minWarmup": 0.05,
+      "bullet": {
+        "type": "MissileBulletType",
+        "keepVelocity": true,
+        "width": 8,
+        "height": 8,
+        "shrinkY": 0,
+        "drag": -0.003,
+        "homingRange": 60,
+        "splashDamageRadius": 23,
+        "splashDamage": 12,
+        "lifetime": 75,
+        "hitEffect": "blastExplosion",
+        "despawnEffect": "blastExplosion",
+        "weaveScale": 8,
+        "weaveMag": 2,
+        "damage": 24,
+        "speed": 1.4,
+        "homingPower": 0.02
+      }
+    }
+  ],
+  "alwaysUnlocked": true,
+  "research": {
+    "parent": "ground-constructor"
+  }
+}

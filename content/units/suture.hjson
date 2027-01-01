@@ -1,0 +1,98 @@
+{
+  "type": "tether",
+  "speed": 5.75,
+  "name": "Suture",
+  "description": "Repairs nearby buildings and ally units.",
+  "shownPlanets": [
+    "trieg"
+  ],
+  "faceTarget": false,
+  "accel": 0.015,
+  "drag": 0.02,
+  "hitSize": 14,
+  "armor": 3,
+  "buildSpeed": 0.25,
+  "flying": true,
+  "moveSound": "loopThruster",
+  "health": 275,
+  "outlineColor": "2f2f3f",
+  "rotateSpeed": 4.5,
+  "engineSize": 0,
+  "defaultCommand": "repair",
+  "abilities": [
+    {
+      "type": "EnergyFieldAbility",
+      "damageEffect": "none",
+      "x": 0,
+      "y": -2,
+      "sectorRad": 0.075,
+      "sectors": 5,
+      "maxTargets": 2,
+      "damage": 9,
+      "healPercent": 3,
+      "reload": 18,
+      "range": 160,
+      "color": "98ffa9ff",
+      "effectRadius": 5.75,
+      "shootSound": "none",
+      "healEffect": "healBlockFull",
+      "layer": 110
+    }
+  ],
+  "research": {
+    "parent": "suture-bastion"
+  },
+  "weapons": [
+    {
+      "controllable": false,
+      "aiControllable": false,
+      "shootOnDeath": true,
+      "shootCone": 180,
+      "x": 0,
+      "y": 0,
+      "mirror": false,
+      "display": false,
+      "bullet": {
+        "type": "BombBulletType",
+        "speed": 3,
+        "range": 24,
+        "drag": 0.0125,
+        "lifetime": 15,
+        "killShooter": true,
+        "keepVelocity": true,
+        "damage": 15,
+        "width": 14,
+        "height": 18
+      }
+    },
+    {
+      "x": 0,
+      "y": -2,
+      "rotate": true,
+      "mirror": false,
+      "autoTarget": true,
+      "shootSound": "shootSap",
+      "reload": 18,
+      "bullet": {
+        "type": "sapBulletType",
+        "color": "98ffa9ff",
+        "healPercent": 0.5,
+        "damage": 14,
+        "status": "electrified",
+        "length": 100
+      }
+    }
+  ],
+  "parts": [
+    {
+      "type": "hoverPart",
+      "x": 0,
+      "y": -2,
+      "radius": 14,
+      "color": "98ffa9ff",
+      "layer": 114,
+      "sides": 5,
+      "phase": 75
+    }
+  ]
+}

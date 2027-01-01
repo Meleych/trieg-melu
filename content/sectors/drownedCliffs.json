@@ -1,0 +1,18 @@
+{
+  "planet": "trieg",
+  "name": "Drowned cliffs",
+  "description": "Coal detected in this zone, press coal into graphite.\r\nEnemy outpost is near, don't worry, you will know what to do with it.",
+  "credit": "Muriloshko",
+  "sector": 35,
+  "difficulty": 2,
+  "captureWave": 15,
+  "research": {
+    "parent": "abandonedComplex",
+    "objectives": [
+      {
+        "type": "SectorComplete",
+        "preset": "abandonedComplex"
+      }
+    ]
+  }
+}

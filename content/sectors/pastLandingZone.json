@@ -1,0 +1,18 @@
+{
+  "planet": "trieg",
+  "name": "Past landing zone",
+  "description": "This sector hides a lot of technologies inside it which was forgotten after the first war.\r\nReturn what was forgotten.",
+  "credit": "Muriloshko",
+  "sector": 175,
+  "difficulty": 4,
+  "captureWave": 25,
+  "research": {
+    "parent": "forgottenMountains",
+    "objectives": [
+      {
+        "type": "SectorComplete",
+        "preset": "forgottenMountains"
+      }
+    ]
+  }
+}

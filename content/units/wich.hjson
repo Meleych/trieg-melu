@@ -1,0 +1,76 @@
+{
+  "type": "flying",
+  "flying": true,
+  "name": "Wich",
+  "shownPlanets": [
+    "trieg"
+  ],
+  "speed": 3.25,
+  "accel": 0.035,
+  "drag": 0.025,
+  "trailLength": 2,
+  "armor": 0,
+  "health": 120,
+  "outlineColor": "2f2f3f",
+  "engineSize": 0,
+  "hitSize": 8.4,
+  "flyingLayer": 110.1,
+  "range": 50,
+  "abilities": [
+    {
+      "type": "SuppressionFieldAbility",
+      "orbRadius": 1.75,
+      "range": 30,
+      "particles": 0,
+      "layer": 110
+    }
+  ],
+  "weapons": [
+    {
+      "reload": 240,
+      "mirror": false,
+      "x": 0,
+      "y": 0,
+      "shoot": {
+        "firstShotDelay": 90
+      },
+      "chargeSound": "chargeVela",
+      "shootSound": "explosionNavanax",
+      "shake": 7.5,
+      "parts": [
+        {
+          "type": "FlarePart",
+          "progress": "charge",
+          "spinSpeed": 2.5,
+          "color1": "BF92F9FF",
+          "color2": "BF92F9FF",
+          "radius": 0,
+          "layer": 111,
+          "radiusTo": 10,
+          "mirror": false,
+          "stroke": 2
+        }
+      ],
+      "bullet": {
+        "type": "LaserBulletType",
+        "length": 240,
+        "colors": [
+          "8A73C6FF",
+          "BF92F9FF"
+        ],
+        "recoil": 4.5,
+        "damage": 100,
+        "maxDamageFraction": 0.33,
+        "pierceCap": 4
+      }
+    }
+  ],
+  "engines": [
+    {
+      "radius": 3,
+      "y": -7,
+      "rotation": -90,
+      "trailLength": 2
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+type: PlanetaryItemLaunchPad
+category: effect
+buildVisibility: shown
+requirements: [
+    lead/1
+]
+size: 5
+itemCapacity: 500
+launchTime: 2400
+maxPath: 2
+alwaysUnlocked: true
+envEnabled: -1

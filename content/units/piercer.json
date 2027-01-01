@@ -1,0 +1,49 @@
+{
+  "type": "mech",
+  "name": "Piercer",
+  "speed": 0.75,
+  "hitSize": 9.5,
+  "health": 340,
+  "armor": 3,
+  "itemCapacity": 0,
+  "lightColor": "ffa665",
+  "stepSound": "mechStepSmall",
+  "stepSoundPitch": 1,
+  "stepSoundPitchRange": 0.1,
+  "stepSoundVolume": 0.5,
+  "shownPlanets": [ "trieg" ],
+  "weapons": [
+    {
+      "name": "piercer-weapon",
+      "x": 5,
+      "y": 0,
+      "shootX": 0,
+      "shootY": 6,
+      "reload": 25.75,
+      "shootCone": 24,
+      "top": false,
+      "mirror": "true",
+      "ejectEffect": "casing3",
+      "rotate": true,
+      "rotationLimit": 25,
+      "shoot": {
+        "shots": 1,
+        "shotDelay": 4
+      },
+      "shootSound": "shoot",
+      "bullet": {
+        "type": "MissileBulletType",
+        "pierce": true,
+        "pierceCap": 3,
+        "damage": 26,
+        "width": 6,
+        "height": 9,
+        "lifetime": 78,
+        "speed": 2.75,
+        "homingPower": 0.06,
+        "shootEffect": "shootSmall",
+        "smokeEffect": "shootSmallSmoke",
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+name: Slag ventilation
+type: SteamVent
+blendGroup: metal-floor
+parent: metal-floor
+effect: drillSteam
+effectSpacing: 25
+effectColor: "dad2ca"
+attributes: {
+   t-slag: 0.11111111111
+}

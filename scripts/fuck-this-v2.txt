@@ -1,0 +1,330 @@
+// Trieg citylights - drop this into your mod as  scripts/main.js
+//
+// Draws warm lights on Trieg's night side, over sectors that have a player base
+// or an enemy base (same idea as Serpulo's lights since build 150).
+// Brightness comes from the light sources and factories in each sector.
+//
+// NOTE: this is a re-creation, NOT a copy of Serpulo's own shader/mesh code.
+// Tweak the CONFIG block below to match Serpulo's look.
+
+var CONFIG = {
+    planetName: "trieg",              // matched against the end of the planet's internal name
+    lightColor: [1.0, 0.78, 0.42],    // player bases: warm amber
+    enemyColor: [0.97, 0.02, 0.03],   // enemy bases: bright red...
+    enemyColor2: [0.50, 0.02, 0.02],  // ...dark red...
+    enemyColor3: [1.0, 0.45, 0.40],   // ...and coral, hex by hex
+    strength: 1.0,                    // overall brightness
+    divisions: 6,                     // hex size: use the same "divisions" as your NoiseMesh (max 6)
+    noiseScale: 9,                    // bigger = smaller, more broken-up patches
+    ragged: 1.3,                      // 0 = round blobs, higher = more irregular
+    threshold: 0.35,                  // higher = fewer lit hexes
+    shellOffset: 0.05,                // how far above planet.radius the light shell floats
+    spread: 0.9,                      // CITY SIZE: glow radius of a full base, in real sector radii
+    fullScore: 50,                    // light + factory score at which a sector is fully lit
+    unvisitedEnemy: 0.3,              // enemy sectors you never loaded: max glow (scaled by threat). 0 = dark
+    unvisitedPlayer: 0,               // same for your own sectors you haven't loaded yet. 0 = dark
+    weights: { light: 1, factory: 1.5, unitFactory: 3 },
+    rotSign: 1,                       // set to -1 if the lights show up on the DAY side
+    checkTicks: 30,                   // how often to look for sector changes
+    debugLightAll: false              // TEST MODE: true lights every sector
+};
+
+var vert =
+    "attribute vec4 a_position;\n" +
+    "attribute vec2 a_light;\n" +           // x = brightness, y = 0 player, 1..3 enemy shade
+    "uniform mat4 u_proj;\n" +
+    "uniform mat4 u_trans;\n" +
+    "varying vec3 v_dir;\n" +
+    "varying vec2 v_light;\n" +
+    "void main(){\n" +
+    "  v_dir = a_position.xyz;\n" +
+    "  v_light = a_light;\n" +
+    "  gl_Position = u_proj * u_trans * vec4(a_position.xyz, 1.0);\n" +
+    "}\n";
+
+var frag =
+    "uniform vec3 u_lightdir;\n" +
+    "uniform vec3 u_campos;\n" +
+    "uniform vec3 u_color;\n" +
+    "uniform vec3 u_enemycolor;\n" +
+    "uniform vec3 u_enemycolor2;\n" +
+    "uniform vec3 u_enemycolor3;\n" +
+    "uniform float u_radius;\n" +
+    "uniform float u_strength;\n" +
+    "varying vec3 v_dir;\n" +
+    "varying vec2 v_light;\n" +
+    "void main(){\n" +
+    "  vec3 d = normalize(v_dir);\n" +
+    "  float night = 1.0 - smoothstep(-0.10, 0.10, dot(d, u_lightdir));\n" +
+    "  float limb = smoothstep(0.05, 0.30, dot(d, normalize(u_campos - d * u_radius)));\n" +
+    "  float alpha = clamp(v_light.x * u_strength, 0.0, 1.0) * night * limb;\n" +
+    "  if(alpha <= 0.001) discard;\n" +
+    "  vec3 color = u_color;\n" +
+    "  if(v_light.y > 2.5) color = u_enemycolor3;\n" +
+    "  else if(v_light.y > 1.5) color = u_enemycolor2;\n" +
+    "  else if(v_light.y > 0.5) color = u_enemycolor;\n" +
+    "  gl_FragColor = vec4(color, alpha);\n" +
+    "}\n";
+
+// ---------- how much light and industry is in a sector ----------
+function storeKey(planet, sector, kind){
+    // "v2": old saved scores counted drills, so they are ignored
+    return "trieg-citylights-v2-" + planet.name + "-" + kind + "-" + sector.id;
+}
+
+function buildingScore(team){
+    var w = CONFIG.weights;
+    var score = 0;
+    Vars.state.teams.get(team).buildings.each(function(b){
+        var block = b.block;
+        // a light or factory with no power adds nothing
+        if(block.hasPower && b.power != null && b.power.status <= 0.001) return;
+        if(block instanceof LightBlock) score += w.light;
+        else if(block instanceof UnitFactory || block instanceof Reconstructor || block instanceof UnitAssembler) score += w.unitFactory;
+        else if(block instanceof GenericCrafter) score += w.factory;
+    });
+    return score;
+}
+
+// count the buildings of the sector being played and remember the result
+function recordCurrentSector(planet){
+    if(!Vars.state.isGame()) return;
+    var sector = Vars.state.rules.sector;
+    if(sector == null || sector.planet != planet) return;
+    Core.settings.put(storeKey(planet, sector, "player"), "" + buildingScore(Vars.state.rules.defaultTeam));
+    Core.settings.put(storeKey(planet, sector, "enemy"), "" + buildingScore(Vars.state.rules.waveTeam));
+}
+
+// 0..1
+function sectorActivity(planet, sector, isEnemy){
+    var saved = Core.settings.getString(storeKey(planet, sector, isEnemy ? "enemy" : "player"), null);
+    if(saved != null){
+        return Math.sqrt(Math.max(0, Math.min(1, parseFloat(saved) / CONFIG.fullScore)));
+    }
+    // never counted: give it a faint glow, a bit stronger on harder sectors
+    var max = isEnemy ? CONFIG.unvisitedEnemy : CONFIG.unvisitedPlayer;
+    return max * (0.5 + 0.5 * sector.threat);
+}
+
+// ---------- the light mesh ----------
+function makeLightMesh(planet){
+    var st = {
+        shader: null, mesh: null, floats: null,
+        stateKey: "", lastCheck: -9999, lit: [], grid: null, radius: 0,
+        loggedRender: false
+    };
+    var lightDir = new Vec3();
+    var camDir = new Vec3();
+
+    function ensure(){
+        if(st.mesh != null) return;
+        st.radius = planet.radius + CONFIG.shellOffset;
+        st.grid = PlanetGrid.create(Math.min(CONFIG.divisions, 6));
+        var tiles = st.grid.tiles;
+
+        // count first: the 12 pentagons have one corner less than the hexagons
+        var nv = 0, ni = 0;
+        for(var i = 0; i < tiles.length; i++){
+            nv += tiles[i].corners.length;
+            ni += (tiles[i].corners.length - 2) * 3;
+        }
+
+        st.mesh = new Mesh(true, nv, ni, VertexAttribute.position3, new VertexAttribute(2, "a_light"));
+        st.floats = java.lang.reflect.Array.newInstance(java.lang.Float.TYPE, nv * 5);
+        var idx = java.lang.reflect.Array.newInstance(java.lang.Short.TYPE, ni);
+        // indices above 32767 don't fit a signed Java short; wrap them
+        var toShort = function(n){ return (n << 16) >> 16; };
+
+        var v = 0, t = 0;
+        for(var i = 0; i < tiles.length; i++){
+            var corners = tiles[i].corners;
+            for(var k = 0; k < corners.length; k++){
+                var c = corners[k].v;
+                var scale = st.radius / Math.hypot(c.x, c.y, c.z);
+                st.floats[(v + k) * 5] = c.x * scale;
+                st.floats[(v + k) * 5 + 1] = c.y * scale;
+                st.floats[(v + k) * 5 + 2] = c.z * scale;
+            }
+            for(var k = 1; k < corners.length - 1; k++){
+                idx[t++] = toShort(v);
+                idx[t++] = toShort(v + k);
+                idx[t++] = toShort(v + k + 1);
+            }
+            v += corners.length;
+        }
+        st.mesh.setIndices(idx);
+        st.mesh.setVertices(st.floats);
+
+        st.shader = new Shader(vert, frag);
+    }
+
+    // which sectors are lit right now
+    function collectLit(){
+        var out = [];
+        planet.sectors.each(function(s){
+            var power = 0;
+            var enemy = false;
+            try{
+                if(CONFIG.debugLightAll) power = 1;
+                else if(s.hasBase()) power = sectorActivity(planet, s, false);
+                else if(s.hasEnemyBase()){
+                    enemy = true;
+                    power = sectorActivity(planet, s, true);
+                }
+            }catch(e){
+                Log.err("[trieg-citylights] sector " + s.id + ": " + e);
+                power = 0;
+            }
+            if(power > 0){
+                var c = s.tile.v;
+                var l = Math.hypot(c.x, c.y, c.z) || 1;
+                var k = s.tile.corners[0].v;
+                var kl = Math.hypot(k.x, k.y, k.z) || 1;
+                // angle from the sector's centre to its corner
+                var ang = Math.acos(Math.min(1, (c.x * k.x + c.y * k.y + c.z * k.z) / (l * kl)));
+                out.push({x: c.x / l, y: c.y / l, z: c.z / l, ang: ang, power: power, enemy: enemy, id: s.id});
+            }
+        });
+        return out;
+    }
+
+    function rebuildCoverage(lit){
+        var tiles = st.grid.tiles;
+        var v = 0;
+        for(var i = 0; i < tiles.length; i++){
+            var p = tiles[i].v;
+            var len = Math.hypot(p.x, p.y, p.z);
+            var px = p.x / len, py = p.y / len, pz = p.z / len;
+            var cover = 0, enemy = 0, activity = 0;
+            for(var k = 0; k < lit.length; k++){
+                var L = lit[k];
+                var dot = px*L.x + py*L.y + pz*L.z;
+                var radius = L.ang * CONFIG.spread * (0.4 + 0.6 * L.power);   // busier sector = bigger city
+                var a = 1 - Math.acos(Math.min(1, dot)) / radius;
+                if(a <= 0) continue;
+                a = a * a * (3 - 2 * a);
+                if(a > cover){
+                    cover = a;
+                    activity = L.power;
+                    enemy = L.enemy ? 1 : 0;
+                }
+            }
+            // each hex is either on or off, with its own brightness
+            var light = 0;
+            if(cover > 0.02){
+                var n = Simplex.noise3d(7, 3, 0.5, CONFIG.noiseScale, px, py, pz);
+                if(cover + (n - 0.5) * CONFIG.ragged > CONFIG.threshold){
+                    var h = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+                    // enemy hexes vary less, so the three reds stay true
+                    var vary = enemy > 0 ? 0.85 + 0.15 * h : 0.35 + 0.65 * h;
+                    light = vary * (0.15 + 0.85 * activity);
+                    // y = 0 for player hexes, 1, 2 or 3 for the enemy shade
+                    if(enemy > 0) enemy = 1 + Math.floor((Math.abs(Math.sin(i * 78.233) * 24634.6345) % 1) * 3);
+                }
+            }
+            var count = tiles[i].corners.length;
+            for(var k = 0; k < count; k++){
+                st.floats[(v + k) * 5 + 3] = light;
+                st.floats[(v + k) * 5 + 4] = enemy;
+            }
+            v += count;
+        }
+        st.mesh.setVertices(st.floats);
+    }
+
+    function poll(){
+        if(Time.globalTime - st.lastCheck < CONFIG.checkTicks) return;
+        st.lastCheck = Time.globalTime;
+        var lit = collectLit();
+        var key = "";
+        for(var i = 0; i < lit.length; i++) key += lit[i].id + ":" + Math.round(lit[i].power * 20) + ":" + lit[i].enemy + ",";
+        if(key !== st.stateKey){
+            st.stateKey = key;
+            st.lit = lit;
+            Log.info("[trieg-citylights] lit sectors: " + lit.length + " of " + planet.sectors.size);
+            rebuildCoverage(lit);
+            for(var i = 0; i < lit.length; i++)
+                Log.info("[trieg-citylights] sector " + lit[i].id + (lit[i].enemy ? " enemy " : " player ") + Math.round(lit[i].power * 100) + "%");
+        }
+    }
+
+    return new JavaAdapter(GenericMesh, {
+        render: function(params, projection, transform){
+            ensure();
+            poll();
+            if(!st.loggedRender){
+                st.loggedRender = true;
+                Log.info("[trieg-citylights] render() is being called");
+            }
+            if(st.lit.length === 0) return;   // nothing to draw
+
+            var rotation = planet.getRotation() * CONFIG.rotSign;
+
+            // sun and camera directions in the planet's own frame
+            lightDir.set(planet.solarSystem.position).sub(planet.position)
+                .rotate(Vec3.Y, rotation).nor();
+            camDir.set(Vars.renderer.planets.cam.position).sub(planet.position)
+                .rotate(Vec3.Y, rotation);
+
+            st.shader.bind();
+            st.shader.setUniformMatrix4("u_proj", projection.val);
+            st.shader.setUniformMatrix4("u_trans", transform.val);
+            st.shader.setUniformf("u_lightdir", lightDir.x, lightDir.y, lightDir.z);
+            st.shader.setUniformf("u_campos", camDir.x, camDir.y, camDir.z);
+            st.shader.setUniformf("u_radius", st.radius);
+            st.shader.setUniformf("u_color", CONFIG.lightColor[0], CONFIG.lightColor[1], CONFIG.lightColor[2]);
+            st.shader.setUniformf("u_enemycolor", CONFIG.enemyColor[0], CONFIG.enemyColor[1], CONFIG.enemyColor[2]);
+            st.shader.setUniformf("u_enemycolor2", CONFIG.enemyColor2[0], CONFIG.enemyColor2[1], CONFIG.enemyColor2[2]);
+            st.shader.setUniformf("u_enemycolor3", CONFIG.enemyColor3[0], CONFIG.enemyColor3[1], CONFIG.enemyColor3[2]);
+            st.shader.setUniformf("u_strength", CONFIG.strength);
+
+            Gl.disable(Gl.depthTest);            // terrain can't hide the lights
+            Gl.enable(Gl.blend);
+            Gl.blendFunc(Gl.srcAlpha, Gl.oneMinusSrcAlpha);
+            Gl.disable(Gl.cullFace);
+            Gl.depthMask(false);
+            st.mesh.render(st.shader, Gl.triangles);
+            Gl.depthMask(true);
+            Gl.enable(Gl.depthTest);
+            Gl.enable(Gl.cullFace);
+        }
+    });
+}
+
+// ---------- hook it onto Trieg ----------
+Events.on(ClientLoadEvent, function(){
+    var planet = Vars.content.planets().find(function(p){
+        return p.name.toLowerCase().endsWith(CONFIG.planetName);
+    });
+    if(planet == null){
+        Log.err("[trieg-citylights] couldn't find a planet ending in '" + CONFIG.planetName + "'");
+        return;
+    }
+
+    var lights = makeLightMesh(planet);
+
+    // keep the building counts up to date while you play
+    Timer.schedule(function(){ recordCurrentSector(planet); }, 5, 5);
+
+    // wrap the loader so reloads keep the lights...
+    var oldLoader = planet.meshLoader;
+    planet.meshLoader = Prov(function(){
+        return new MultiMesh(oldLoader.get(), lights);
+    });
+
+    // ...and wrap the mesh that's already been built. If it isn't built yet, keep checking.
+    var attached = false;
+    var tryAttach = function(){
+        if(attached) return;
+        if(planet.mesh != null){
+            planet.mesh = new MultiMesh(planet.mesh, lights);
+            attached = true;
+            Log.info("[trieg-citylights] attached to " + planet.name);
+        }
+    };
+    tryAttach();
+    if(!attached){
+        Log.info("[trieg-citylights] planet.mesh was null at load, will retry");
+        Timer.schedule(tryAttach, 1, 1, 30);
+    }
+});

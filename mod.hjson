@@ -1,0 +1,17 @@
+  "name" : "trieg-melu",
+  "displayName" : "Trieg",
+  "description" :
+'''
+This modification adds new planet called "Trieg" and other planet "B-073", anyways mod will be focused on trieg when B-073 will be a test polygon for my silly ideas :3
+[gray]There is a list of peoples who helped with the mod: []
+Melushka / Owner
+Muriloshko / Mapper / Spriter
+Ruru / Spriter
+
+Have fun!
+''',
+  "subtitle" : "- Soon -",
+  "author" : "Trieg team <3",
+  "planet" : "trieg", 
+  "version" : "0.0.8, build 18, act 1",
+  "minGameVersion" : 159.4

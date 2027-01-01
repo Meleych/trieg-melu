@@ -1,0 +1,10 @@
+hardness: 1
+color: cccce3
+name: "Crux technology"
+
+alwaysUnlocked: true
+databaseTag: "TechtreeOnly"
+
+research: {
+  parent: core-alterra
+}

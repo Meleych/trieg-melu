@@ -1,0 +1,18 @@
+{
+  "planet": "trieg",
+  "name": "Isolated icebergs",
+  "description": "Scattered bases found on these icebergs, use naval units to destroy them all.",
+  "credit": "Muriloshko",
+  "sector": 36,
+  "difficulty": 3.67,
+  "isEnemyBase": true,
+  "research": {
+    "parent": "firstEncounter",
+    "objectives": [
+      {
+        "type": "SectorComplete",
+        "preset": "firstEncounter"
+      }
+    ]
+  }
+}

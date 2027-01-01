@@ -1,0 +1,18 @@
+type: RepairTower
+name: Repair zone
+description: Constantly repairs all units in its range. Requires power.
+size: 2
+squareSprite: false
+category: units
+requirements: [
+  trieg-aluminum/45
+  lead/35
+  silicon/55
+]
+research: repair-pylon
+range: 80
+healAmount: 0.5
+consumes: {
+  power: 1
+}
+researchCostMultiplier: 0.5
