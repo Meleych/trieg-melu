@@ -5,7 +5,7 @@ charge: 0
 hardness: 1
 color: cccce3
 name: "Sectors"
-requiresUnlock: false
+
 alwaysUnlocked: true
 databaseTag: "TechtreeOnly"
 

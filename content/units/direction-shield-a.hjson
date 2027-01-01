@@ -1,0 +1,65 @@
+type: tether
+useUnitCap: false
+speed: 0
+name: Direction shield
+description: ""
+shownPlanets: [trieg] 
+
+hitSize: 8
+flying: false
+
+drawSoftShadow: false
+moveSound: loopThruster
+
+health: 125
+range: 120
+outlineColor: 2f2f3f
+
+rotateSpeed: 6.5
+
+engineSize: 3
+engineOffset: 1
+
+targetable: false
+hittable: false
+physics: false
+
+commands: []
+
+weapons:[
+{
+controllable: false
+aiControllable: false
+shootOnDeath: true
+shootCone: 180
+x: 0
+y: 0
+mirror: false
+display: false
+
+bullet:{
+    type: BombBulletType
+    speed: 3
+	range: 24
+	drag: 0.0125
+	lifetime: 15
+	killShooter: true
+	keepVelocity: true
+    damage: 15
+    width: 14
+    height: 18
+}
+}
+]
+abilities: [
+{
+type: shieldArcAbility
+whenShooting: false
+pushUnits: false
+cooldown: 325
+radius: 30
+angle: 70
+y: -11
+width: 2
+}
+]

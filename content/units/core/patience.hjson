@@ -1,0 +1,100 @@
+{
+  "type": "payload",
+  "payloadCapacity": "64",
+  "flying": true,
+  "name": "Patience",
+  "speed": 6.5,
+  "accel": 0.055,
+  "drag": 0.095,
+  "health": 180,
+  "hitSize": 6,
+  "mineSpeed": 7,
+  "mineTier": 1,
+  "buildSpeed": 1.5,
+  "faceTarget": false,
+  "weapons": [
+    {
+      "name": "patience-weapon",
+      "x": 0,
+      "y": -0.5,
+      "reload": 90,
+      "mirror": false,
+      "rotate": true,
+      "inaccuracy": 7,
+      "shootSound": "shootAfflict",
+      "shoot": {
+        "shots": 6
+      },
+      "bullet": {
+        "type": "laserBoltBulletType",
+        "height": 4,
+        "width": 1,
+        "inaccuracy": 7,
+        "damage": 7.5,
+        "homingPower": 0.02,
+        "homingRange": 25,
+        "speed": 2.75,
+        "lifetime": 80,
+        "drag": -0.006,
+        "buildingDamageMultiplier": 0.01,
+        "frontColor": "#FFFFFF",
+        "backColor": "#FFDAB9",
+        "trailLength": 8,
+        "trailWidth": 1,
+        "trailColor": "#FFDAB9",
+        "hitEffect": "blastExplosion",
+        "despawnEffect": "blastExplosion",
+        "weaveScale": 8,
+        "weaveMag": 2
+      }
+    }
+  ],
+  "abilities": [
+    {
+      "type": "EnergyFieldAbility",
+      "damageEffect": "none",
+      "sectorRad": 0.025,
+      "sectors": 25,
+      "maxTargets": 1,
+      "damage": 0,
+      "layer": 122,
+      "healPercent": 25,
+      "reload": 240,
+      "range": 120,
+      "color": "ffd37fff",
+      "effectRadius": 0,
+      "shootSound": "none",
+      "hitEffect": {
+        "type": "ParticleEffect",
+        "lenFrom": 20,
+        "lenTo": 20,
+        "strokeFrom": 3,
+        "strokeTo": 1,
+        "line": true,
+        "lifetime": 20,
+        "colorFrom": "ffd37fff",
+        "colorTo": "ffd37f00",
+        "layer": 121,
+        "cone": 0,
+        "length": 0.1,
+        "followParent": true
+      },
+      "healEffect": "healBlockFull"
+    }
+  ],
+  "parts": [
+    {
+      "type": "HoverPart",
+      "x": 2.3,
+      "y": -0.6,
+      "color": "ECA75AFF",
+      "mirror": true,
+      "radius": 6,
+      "layerOffset": -0.1
+    }
+  ],
+  "outlineColor": "2f2f3f",
+  "research": {
+    "parent": "hope"
+  }
+}

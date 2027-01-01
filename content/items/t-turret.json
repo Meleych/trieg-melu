@@ -5,7 +5,7 @@ charge: 0
 hardness: 1
 color: cccce3
 name: "Turret"
-requiresUnlock: false
+
 alwaysUnlocked: true
 databaseTag: "TechtreeOnly"
 

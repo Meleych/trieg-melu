@@ -1,140 +1,186 @@
-radius: 1.46
-statParent: trieg
-name: Trieg
-iconColor: 596ab8ff
-alwaysUnlocked: true
-accessible: true
-hasAtmosphere: true
-bloom: true
-atmosphereColor: 1d214ec3
-
-generator: SerpuloPlanetGenerator
-orbitRadius: 50
-sectorSize: 3
-startSector: 0
-allowCampaignRules: true
-allowLaunchLoadout: false
-allowLaunchSchematics: false
-allowLaunchToNumbered: true
-allowLegacyLaunchPads: false
-allowSectorInvasion: true
-allowSelfSectorLaunch: false
-allowWaves: true
-
-atmosphereColor: 1d214ec3
-orbitSpacing: 30
-orbitRadius: 100
-
-campaignRuleDefaults: {
-	showSpawns: true
-	sectorInvasion: false
-	fog: false
-        clearSectorOnLose: false
-        allowSectorInvasion: true
+{
+  "radius": 1.46,
+  "statParent": "trieg",
+  "name": "Trieg",
+  "iconColor": "596ab8ff",
+  "alwaysUnlocked": true,
+  "accessible": true,
+  "hasAtmosphere": true,
+  "bloom": true,
+  "atmosphereColor": "ffffff25",
+  "generator": "SerpuloPlanetGenerator",
+  "sectorSize": 3,
+  "startSector": 0,
+  "allowCampaignRules": true,
+  "allowLaunchLoadout": false,
+  "allowLaunchSchematics": false,
+  "allowLaunchToNumbered": true,
+  "allowLegacyLaunchPads": false,
+  "allowSectorInvasion": true,
+  "allowSelfSectorLaunch": false,
+  "allowWaves": true,
+  "orbitRadius": 100,
+  "orbitSpacing": 30,
+  "children": [
+    "trieg-melu-testing-zone"
+  ],
+  "parent": "sun",
+  "solarSystem": "sun",
+  "campaignRuleDefaults": {
+    "showSpawns": true,
+    "sectorInvasion": false,
+    "fog": false,
+    "clearSectorOnLose": false,
+    "allowSectorInvasion": true
+  },
+  "clearSectorOnLose": false,
+  "prebuildBase": true,
+  "defaultCore": "core-camp",
+  "updateLighting": true,
+  "atmosphereRadIn": 0.01,
+  "atmosphereRadOut": 0.09,
+  "mesh": [
+    {
+      "type": "NoiseMesh",
+      "seed": 59,
+      "divisions": 5,
+      "radius": 1.46,
+      "octaves": 5,
+      "persistence": 0.6,
+      "scale": 1,
+      "mag": 0.6,
+      "color1": "7194b4",
+      "color2": "5d8cb3",
+      "colorOct": 3,
+      "colorPersistence": 0.5,
+      "colorScale": 1.2,
+      "colorThreshold": 0.5
+    },
+    {
+      "type": "NoiseMesh",
+      "seed": 0,
+      "divisions": 6,
+      "radius": 1.36,
+      "octaves": 5,
+      "persistence": 0.6,
+      "scale": 1,
+      "mag": 1.55,
+      "color1": "c5dbff",
+      "color2": "c8cdff",
+      "colorOct": 4,
+      "colorPersistence": 0.5,
+      "colorScale": 1.2,
+      "colorThreshold": 0.5
+    },
+    {
+      "type": "NoiseMesh",
+      "seed": 61,
+      "divisions": 6,
+      "radius": 1.26,
+      "octaves": 5,
+      "persistence": 0.71,
+      "scale": 1.5,
+      "mag": 2.15,
+      "color1": "6b6c8f",
+      "color2": "555571",
+      "colorOct": 3,
+      "colorPersistence": 0.5,
+      "colorScale": 1.25,
+      "colorThreshold": 0.5
+    },
+    {
+      "type": "NoiseMesh",
+      "seed": 64,
+      "divisions": 6,
+      "radius": 1.27,
+      "octaves": 5,
+      "persistence": 0.6,
+      "scale": 1,
+      "mag": 1.85,
+      "color1": "727c98",
+      "color2": "93a0c4",
+      "colorOct": 3,
+      "colorPersistence": 0.5,
+      "colorScale": 1.2,
+      "colorThreshold": 0.5
+    },
+    {
+      "type": "NoiseMesh",
+      "seed": 73,
+      "divisions": 7,
+      "radius": 1.4,
+      "octaves": 7,
+      "persistence": 0.73,
+      "scale": 3.9,
+      "mag": 0.75,
+      "color1": "6a58ad",
+      "color2": "493692",
+      "colorOct": 3,
+      "colorPersistence": 0.56,
+      "colorScale": 1.4,
+      "colorThreshold": 0.53
+    }
+  ],
+  "cloudMesh": [
+    {
+      "type": "HexSkyMesh",
+      "seed": 45,
+      "speed": 0.64,
+      "radius": 0.22,
+      "divisions": 5,
+      "color": "aed6ffa4",
+      "octaves": 2,
+      "persistence": 0.45,
+      "scale": 1.15,
+      "thresh": 0.39
+    },
+    {
+      "type": "HexSkyMesh",
+      "seed": 0,
+      "speed": 1,
+      "radius": 1.03,
+      "divisions": 6,
+      "color": "e34b4b1d",
+      "octaves": 10,
+      "persistence": 0.45,
+      "scale": 0.9,
+      "thresh": 0.62
+    },
+    {
+      "type": "HexSkyMesh",
+      "seed": 0,
+      "speed": 1,
+      "radius": 1.02,
+      "divisions": 5,
+      "color": "e34b4b4c",
+      "octaves": 10,
+      "persistence": 0.45,
+      "scale": 0.9,
+      "thresh": 0.62
+    },
+    {
+      "type": "HexSkyMesh",
+      "seed": 0,
+      "speed": 1,
+      "radius": 1.01,
+      "divisions": 4,
+      "color": "e34b4b76",
+      "octaves": 10,
+      "persistence": 0.45,
+      "scale": 0.9,
+      "thresh": 0.62
+    },
+    {
+      "type": "HexSkyMesh",
+      "seed": 0,
+      "speed": 1,
+      "radius": 1,
+      "divisions": 3,
+      "color": "e34b4bb5",
+      "octaves": 10,
+      "persistence": 0.45,
+      "scale": 0.9,
+      "thresh": 0.62
+    }
+  ]
 }
-
-clearSectorOnLose: false
-prebuildBase: true
-defaultCore: core-camp
-parent: sun
-solarSystem: sun
-updateLighting: true
-"mesh": [
-  {
-    "type": "NoiseMesh",
-    "planet": "trieg",
-    "seed": 838,
-    "color1": "#E6F4FFFF",
-    "color2": "#AFC8E8FF",
-    "divisions": 7,
-    "radius": 1.40,
-    "octaves": 5,
-    "persistence": 0.55,
-    "scl": 0.55,
-    "mag": 1.35
-  },
-  {
-    "type": "NoiseMesh",
-    "planet": "trieg",
-    "seed": 306,
-    "color1": "#B2BCD5FF",
-    "color2": "#8E97B6FF",
-    "divisions": 5,
-    "radius": 1.4,
-    "octaves": 7,
-    "persistence": 0.62,
-    "scl": 2.8,
-    "mag": 0.55
-  },
-  {
-    "type": "NoiseMesh",
-    "planet": "trieg",
-    "seed": 405,
-    "color1": "#F4FBFFFF",
-    "color2": "#D5E6F8FF",
-    "divisions": 5,
-    "radius": 1.415,
-    "octaves": 9,
-    "persistence": 0.45,
-    "scl": 2.2,
-    "mag": 0.22
-  },
-  {
-    "type": "NoiseMesh",
-    "planet": "trieg",
-    "seed": 902,
-    "color1": "#657196FF",
-    "color2": "#8794B5AA",
-    "divisions": 4,
-    "radius": 1.4,
-    "octaves": 3,
-    "persistence": 0.8,
-    "scl": 0.3,
-    "mag": 0.9
-  }
-]
-cloudMesh: [
-  {
-    type: HexSkyMesh
-    planet: trieg
-    speed: 0.35
-    radius: 0.08
-    divisions: 4
-    color: d8ecffcc
-    octaves: 5
-    persistence: 0.35
-    scl: 1.0
-    thresh: 0.12
-    seed: 1
-  }
-  {
-    type: HexSkyMesh
-    planet: trieg
-    speed: 0.85
-    radius: 0.16
-    divisions: 5
-    color: a5b9df90
-    octaves: 4
-    persistence: 0.55
-    scl: 1.8
-    thresh: 0.36
-    seed: 2
-  }
-  {
-    type: HexSkyMesh
-    planet: trieg
-    speed: 1.8
-    radius: 0.24
-    divisions: 4
-    color: ffffff25
-    octaves: 2
-    persistence: 0.75
-    scl: 4
-    thresh: 0.65
-    seed: 3
-  }
-]
-
-atmosphereRadIn: 0.01
-atmosphereRadOut: 0.09
-atmosphereColor: ffffff25

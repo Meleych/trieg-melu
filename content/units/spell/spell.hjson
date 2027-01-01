@@ -1,0 +1,184 @@
+  "type": "legs",
+  "hitSize": 18,
+  "name": "Spell"
+  "speed": 0.75,
+  "accel": 0.17,
+  "rotateSpeed": 1.8,
+  "drag": 0.15,
+  "health": 1500,
+  "armor": 6,
+  "faceTarget": true,
+  "trailLength": 27,
+  "trailScl": 1.8,
+  "outlineColor": "2d2f39",
+  "lightColor": "bf92f9",
+  "envDisabled": 0,
+  "research": {
+    "parent": "t-crux",
+    "requirements": [ "crux-fragment/100" ]
+  },
+  "deathShake": 6,
+  "moveSound": "loopThruster",
+  "moveSoundVolume": 0.8,
+  "moveSoundPitchMin": 0.7,
+  "moveSoundPitchMax": 0.7,
+  "loopSound": "loopHum",
+  "loopSoundVolume": 0.3,
+  "shownPlanets": [ "trieg" ],
+  "range": 240,
+  "parts": [
+    {
+      "type": "RegionPart",
+      "suffix": "-bottom",
+      "layerOffset": -1
+    },
+        {
+          "type": "RegionPart",
+          "suffix": "-gatel",
+          "progress": "warmup",
+          "moveX": -6,
+          "layerOffset": -0.0001
+        },
+        {
+          "type": "RegionPart",
+          "suffix": "-gater",
+          "progress": "warmup",
+          "moveX": 6,
+          "layerOffset": -0.0001
+        },
+        {
+          "type": "RegionPart",
+          "suffix": "-gateu",
+          "progress": "warmup",
+          "moveY": 6,
+          "layerOffset": -0.0001
+        },
+        {
+          "type": "RegionPart",
+          "suffix": "-gated",
+          "progress": "warmup",
+          "moveY": -6,
+          "layerOffset": -0.0001
+        }
+  ],
+  "shownPlanets": [ "trieg" ],
+  "weapons": [
+{
+name: spell-minigun
+mirror: true
+rotate: true
+x: 9
+y: -12
+reload: 2
+rotateSpeed: 7
+shootSound: shootAlpha
+rotationLimit: 165
+bullet: {
+speed: 8
+lifesteal: 0.075
+damage: 6.75
+trailChance: 0.25
+}
+}
+{
+name: spell-minigun
+mirror: true
+rotate: true
+x: 7
+y: 8
+reload: 2
+rotateSpeed: 7
+shootSound: shootAlpha
+rotationLimit: 165
+bullet: {
+speed: 8
+lifesteal: 0.075
+damage: 6.75
+trailChance: 0.25
+}
+}
+    {
+      "name": "spell-gate-missile",
+      "x": 0,
+      "predictTarget": false,
+      "y": -2,
+      "shootY": 0,
+      "mirror": false,
+      "shootWarmupSpeed": 0.06,
+      "shootSound": "shootLancer",
+      "minWarmup": 0.95,
+      "reload": 480,
+      "rotate": true,
+      "rotateSpeed": 5,
+      "recoil": 0,
+      "top": false,
+      "layerOffset": -0.05,
+      "ejectEffect": "none",
+      "shake": 6,
+      "bullet": {
+        "spawnBullets": [
+          {
+            "spawnUnit": "spell-missile-accel"
+          }
+        ],
+        "rangeOverride": 840,
+        "instantDisappear": true,
+        "shootEffect": "launchPod",
+        "smokeEffect": "smokeCloud",
+        "damage": 0,
+        "frontColor": "00000000",
+        "backColor": "00000000",
+        "hittable": false,
+        "hitEffect": "none",
+        "despawnEffect": "none",
+        "speed": 99999
+      },
+      "parts": [
+        {
+          "type": "RegionPart",
+          "suffix": "-center",
+          "progress": "reload",
+          "color": "FC8E6CFF",
+          "colorTo": "2d2f39",
+          "under": false
+        }
+      ]
+    },
+
+      ]
+
+
+legLength: 30
+lockLegBase: true
+legContinuousMove : true
+legExtension : 0
+legBaseOffset : 1
+legMaxLength : 1.1
+legMinLength : 0.3
+legLengthScl : 0.96
+legForwardScl : 1.2
+legGroupSize : 2
+rippleScale : 0.2
+
+legMoveSpace : 1.2
+allowLegStep : true
+legPhysicsLayer : false
+
+stepShake: 0.01
+legStraightness: 0.3
+legCount: 8
+legSplashDamage: 5
+legSplashRange: 15
+
+abilities: [
+{
+type: SuppressionFieldAbility
+color: FC8E6CFF
+particleColor: F25555FF
+orbRadius: 6.25
+y: -2
+range: 75
+particles: 5
+layer: 60
+}
+]

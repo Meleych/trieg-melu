@@ -1,0 +1,66 @@
+type: flying
+flying: true
+outlineColor: 2f2f3f
+name: Wasp
+shownPlanets: [trieg] 
+circleTarget: true
+speed: 2.75
+accel: 0.04
+drag: 0.02
+
+hitSize: 7
+omniMovement: false
+rotateSpeed: 3.5
+health: 180
+engineOffset: 6
+engineSize: 2.5
+circleTarget: true
+range: 300
+drawSoftShadow: false
+outlineColor: 2f2f3f
+
+targetFlags:[
+reactor
+core
+generator
+factory
+storage
+turret
+]
+
+weapons:[
+{
+name: pew
+shootCone: 45
+x: 0
+y: -1.5
+top: false
+mirror: false
+shootSound: shootSalvo
+reload: 3
+shoot:{
+shots: 1
+}
+inaccuracy: 15
+
+bullet:{
+type: BasicBulletType
+homingPower: 0.04
+speed: 2.5
+trailColor: 44d2f0
+weaveScale: 2
+weaveMag: 1
+keepVelocity: false
+accel: 0.03334
+layer: 60
+lifetime: 50
+layer: 65
+scaledSplashDamage: true
+splashDamage: 2
+splashDamageRadius: 5
+damage: 2
+despawnHit: true
+}
+
+}
+]
