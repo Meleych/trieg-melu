@@ -1,9 +1,0 @@
-effect:{
-type: WrapEffect
-effect: overdriven
-color: ff858597
-}
-name: Disabled
-speedMultiplier: 0
-reloadMultiplier: 0
-buildSpeedMultiplier: 0
