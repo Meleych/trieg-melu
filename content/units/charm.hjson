@@ -25,16 +25,28 @@
   "engineSize": 0,
   "engines": [
     {
-      "x": 9,
-      "y": -8.25,
+      "x": 10,
+      "y": 1.75,
       "rotation": -80,
       "radius": 2.5
     },
     {
-      "x": -9,
-      "y": -8.25,
+      "x": -10,
+      "y": 1.75,
       "rotation": -100,
       "radius": 2.5
+    },
+    {
+      "x": 10.25,
+      "y": -8,
+      "radius": 2.5,
+      "rotation": -45
+    },
+    {
+      "x": -10.25,
+      "y": -8,
+      "radius": 2.5,
+      "rotation": 225
     }
   ],
   "range": 120,
