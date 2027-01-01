@@ -6,7 +6,7 @@ size: 2
 category: distribution
 research: block-constructor
 requirements: [
-  t-iron/80
+  trieg-aluminum/80
 ]
 squareSprite: false
 deconstructSpeed: 0.8

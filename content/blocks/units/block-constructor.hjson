@@ -7,7 +7,7 @@ description:
 size: 2
 category: distribution
 requirements: [
-  t-iron/140
+  trieg-aluminum/140
 ] 
 hasPower: true
 maxBlockSize: 1
@@ -22,7 +22,7 @@ repair-pylon,
 alu-wall,
 alu-wall-large
 ]
-research: core-beggining
+research: core-camp
 squareSprite: false
 conductivePower: false
 researchCostMultiplier: 0.05

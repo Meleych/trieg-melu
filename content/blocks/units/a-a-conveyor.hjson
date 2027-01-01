@@ -5,7 +5,7 @@ description: owo
 category: distribution
 research: block-constructor
 requirements: [
-  t-iron/18
+  trieg-aluminum/18
 ]
 canOverdrive: false
 payloadLimit: 4
