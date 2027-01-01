@@ -3,7 +3,7 @@
   "name": "B-073",
   "iconColor": "e3905d",
   "alwaysUnlocked": false,
-  "accessible": true,
+  "accessible": false,
   "sectorSize": 1,
   "radius": 0.52,
   "minZoom": 0.8,
