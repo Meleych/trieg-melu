@@ -340,6 +340,54 @@ function createExtras(planet){
     });
 }
 
+// Keep the game running while a configured core unit is still alive.
+var coreUnitNames = ["core-nexus"];
+var coreUnits = [];
+var missingCoreUnitsLogged = false;
+var coreUnitsResolved = false;
+var coreUnitTag = "core-unit-lib-held";
+
+Events.run(Packages.mindustry.game.EventType.Trigger.update, function(){
+    if(!coreUnitsResolved){
+        for(var i = 0; i < coreUnitNames.length; i++){
+            var unit = Vars.content.unit("trieg-melu-" + coreUnitNames[i]);
+            if(unit == null) unit = Vars.content.unit(coreUnitNames[i]);
+            if(unit != null) coreUnits.push(unit);
+        }
+
+        coreUnitsResolved = coreUnits.length > 0;
+        if(!coreUnitsResolved && !missingCoreUnitsLogged){
+            Log.warn("[Trieg] configured core units were not found");
+            missingCoreUnitsLogged = true;
+        }
+    }
+
+    if(!Vars.state.isGame() || Vars.state.isEditor() || Vars.state.gameOver || Vars.net.client()) return;
+
+    var rules = Vars.state.rules;
+    var team = rules.defaultTeam;
+    var alive = false;
+    team.data().units.each(function(unit){
+        if(unit.dead) return;
+        for(var i = 0; i < coreUnits.length; i++){
+            if(unit.type.equals(coreUnits[i])) alive = true;
+        }
+    });
+
+    var hasCore = team.cores().size > 0;
+    var attackWon = rules.attackMode && rules.waveTeam.cores().size === 0;
+    var wavesWon = rules.winWave > 0 && Vars.state.wave >= rules.winWave;
+    var hold = alive && !(hasCore && (attackWon || wavesWon));
+
+    if(hold && rules.canGameOver){
+        rules.canGameOver = false;
+        rules.tags.put(coreUnitTag, "true");
+    }else if(!hold && rules.tags.containsKey(coreUnitTag)){
+        rules.canGameOver = true;
+        rules.tags.remove(coreUnitTag);
+    }
+});
+
 // ------------------------- hook into B-073 ---------------------------
 function attachToPlanet(){
     var list = Vars.content.planets();
