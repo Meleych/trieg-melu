@@ -10,7 +10,7 @@
   "atmosphereColor": "ffffff25",
   "generator": "SerpuloPlanetGenerator",
   "sectorSize": 3,
-  "startSector": 0,
+  "startSector": 95,
   "allowCampaignRules": true,
   "allowLaunchLoadout": false,
   "allowLaunchSchematics": false,
